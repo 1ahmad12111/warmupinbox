@@ -1,0 +1,33 @@
+# warmupinbox account configuration
+#
+# Copy this file to accounts.yaml and fill in your own mailboxes.
+# ONLY add mailboxes you own — the engine exchanges mail between them.
+# Passwords are read from environment variables (password_env), never
+# stored here. For Google Workspace use an app password
+# (myaccount.google.com/apppasswords, requires 2FA).
+
+accounts:
+  - email: alex@getacme.com
+    display_name: Alex
+    smtp_host: smtp.gmail.com
+    smtp_port: 587
+    imap_host: imap.gmail.com
+    imap_port: 993
+    password_env: WARMUP_PW_ALEX
+    start_date: 2026-07-23      # the day this mailbox began warming up
+
+  - email: sam@acmehq.com
+    display_name: Sam
+    smtp_host: smtp.gmail.com
+    smtp_port: 587
+    imap_host: imap.gmail.com
+    imap_port: 993
+    password_env: WARMUP_PW_SAM
+    start_date: 2026-07-23
+
+settings:
+  reply_rate: 0.35              # fraction of warmup mail that gets a reply
+  state_file: .warmupinbox-state.json
+  ramp_start: 5                 # week-1 emails/day per mailbox
+  ramp_weekly_step: 8           # weekly increase
+  ramp_cap: 40                  # per-mailbox ceiling
